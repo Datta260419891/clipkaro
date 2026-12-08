@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#065f46">
+<title>ClipKaro - Free Video, Audio & Photo Tools</title>
+<meta name="description" content="Free video, audio and photo tools. No watermark, no sign-up. Everything runs on your phone - files never upload.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>✂️</text></svg>">
+<style>
+:root{--bg:#09090b;--card:#18181b;--card2:#27272a;--border:#27272a;--text:#fafafa;--muted:#a1a1aa;--green:#059669;--green2:#10b981;--amber:#d97706}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px;width:100%}
+header{border-bottom:1px solid var(--border);padding:14px 0;position:sticky;top:0;background:rgba(9,9,11,.94);z-index:20;backdrop-filter:blur(8px)}
+header .wrap{display:flex;align-items:center;gap:10px}
+.logo{font-size:20px;font-weight:800;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo span.c{color:var(--green2)}
+.badge{margin-left:auto;font-size:11px;color:var(--green2);border:1px solid var(--green);border-radius:99px;padding:3px 10px;font-weight:600}
+.hero{padding:26px 0 8px}
+.hero h1{font-size:26px;line-height:1.2;font-weight:800}
+.hero p{color:var(--muted);margin-top:8px;font-size:14px}
+.hero p b{color:var(--text)}
+.search{width:100%;margin:16px 0 4px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px 14px;color:var(--text);font-size:15px;outline:none}
+.search:focus{border-color:var(--green)}
+.sect{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:26px 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:560px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px 12px;text-decoration:none;color:var(--text);min-height:60px}
+.card:active{border-color:var(--green)}
+.ic{width:36px;height:36px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--card2);border-radius:10px;font-size:17px}
+.card .t{font-size:13.5px;font-weight:700;line-height:1.25}
+.card .d{font-size:11.5px;color:var(--muted);line-height:1.3}
+.nope{background:var(--card);border:1px dashed var(--border);border-radius:14px;padding:14px;margin-top:8px}
+.nope .t{font-weight:700;font-size:13.5px}
+.nope .d{font-size:12.5px;color:var(--muted)}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--green2);text-decoration:none;font-size:14px;font-weight:600;margin:18px 0 4px}
+.page h2{font-size:21px;margin:6px 0 2px}
+.page .sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}
+label.f{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.drop{border:2px dashed var(--card2);border-radius:14px;padding:22px 14px;text-align:center;color:var(--muted);font-size:14px;cursor:pointer}
+.drop.sel{border-color:var(--green);color:var(--text)}
+.drop b{color:var(--green2)}
+input[type=file]{display:none}
+input[type=text],input[type=number],select,textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:11px 12px;color:var(--text);font-size:15px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.btn{display:block;width:100%;background:var(--green);color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;margin-top:16px}
+.btn:disabled{opacity:.45}
+.btn.sec{background:var(--card2)}
+.prog{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin-top:14px;display:none}
+.prog>div{height:100%;background:var(--green2);width:0%;transition:width .2s}
+.status{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px}
+.result{margin-top:14px;display:none}
+.result a{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green2);color:#04241a;text-decoration:none;border-radius:12px;padding:14px;font-weight:800;font-size:15px}
+.result .meta{text-align:center;font-size:12px;color:var(--muted);margin-top:6px}
+.result video,.result audio,.result img{width:100%;border-radius:12px;margin-bottom:10px;background:#000}
+.err{display:none;background:#450a0a;border:1px solid #7f1d1d;color:#fecaca;font-size:13px;border-radius:12px;padding:12px;margin-top:12px}
+.note{font-size:12px;color:var(--amber);margin-top:10px}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+footer{margin-top:auto;border-top:1px solid var(--border);padding:22px 0 30px;text-align:center}
+footer .c1{font-size:13px;color:var(--muted)}
+footer .c2{font-size:13.5px;font-weight:700;color:var(--text);margin-top:6px}
+footer .c3{font-size:12px;color:var(--muted);margin-top:4px}
+.hidden{display:none!important}
+.vpreview{width:100%;border-radius:12px;margin-top:12px;background:#000;max-height:260px}
+:root,html[data-theme],html[data-theme=dark],html[data-theme=light]{--bg:#fff!important;--card:#f5f5f7!important;--ink:#1d1d1f!important;--txt:#1d1d1f!important;--muted:#6e6e73!important;--mut:#6e6e73!important;--line:#e8e8ed!important;--accent:#0071e3!important;--acc:#0071e3!important;--accent-dark:#0066cc!important;--grn:#1d8a3a!important}
+/* Apple-style restyle (look only) */
+html,body{background:#fff!important;background-image:none!important;color:#1d1d1f!important;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif!important;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+header,.top,.hdr,.head,nav.top,.bar,.topbar{background:rgba(255,255,255,.82)!important;color:#1d1d1f!important;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);box-shadow:none!important;border-bottom:1px solid #e8e8ed}
+header *,.hdr *{color:inherit}
+h1,h2,h3{color:#1d1d1f!important;letter-spacing:-.03em}
+[class*=card],[class*=tile],[class*=box],[class*=panel],[class*=item],[class*=stat],[class*=kpi],[class*=row]:not(.row){background:#f5f5f7!important;color:#1d1d1f!important;border:none!important;box-shadow:none!important;border-radius:20px!important}
+[class*=tile]::after,[class*=card]::after{display:none!important}
+button,.btn,[class*=chip],[class*=pill],[class*=tab]{border-radius:999px!important}
+button,.btn{background:#0071e3!important;color:#fff!important;border:none!important;font-weight:500!important}
+[class*=chip],[class*=pill],[class*=tab]{background:#f5f5f7!important;color:#1d1d1f!important;border:none!important}
+[class*=chip].on,[class*=chip].active,[class*=tab].on,[class*=tab].active,[class*=pill].on,[class*=pill].active{background:#1d1d1f!important;color:#fff!important}
+input,select,textarea{background:#f5f5f7!important;border:none!important;border-radius:12px!important;color:#1d1d1f!important}
+a{color:#0071e3}
+small,.sub,.muted,.meta,.note{color:#6e6e73!important}
+footer,#foot{background:rgba(255,255,255,.85)!important;color:#6e6e73!important;border-top:1px solid #e8e8ed}footer a,#foot a{color:#0071e3!important}
+:root{--card2:#f5f5f7!important}.ic{background:none!important;border-radius:0!important;width:auto!important;height:auto!important;font-size:22px!important;color:#1d1d1f!important}.ic svg{width:24px;height:24px}
+.logo{color:#1d1d1f!important}.hero p,.hero b{color:#6e6e73!important}.hero b{color:#1d1d1f!important}.badge{background:#f5f5f7!important;color:#1d1d1f!important;border:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#/">✂️ Clip<span class="c">Karo</span></a>
+  <span class="badge">100% Free</span>
+</div></header>
+
+<div id="home">
+<div class="wrap">
+  <div class="hero">
+    <h1>Free Video, Audio &amp; Photo Tools</h1>
+    <p>Trim, compress, convert, GIF, background remove, Hindi text to speech and more. <b>No watermark, no sign-up.</b> Sab kuch aapke phone mein chalta hai, files kabhi upload nahi hoti.</p>
+    <input class="search" id="q" type="text" placeholder="Search tool... (jaise: gif, mp3, compress)" autocomplete="off">
+  </div>
+
+  <div id="cards"></div>
+
+  <div class="sect">AI tools jo free mein nahi ban sakte</div>
+  <div id="nocards"></div>
+  <p class="hint" style="margin:10px 0 30px">Ye tools bade AI servers par chalte hain jo paise maangte hain. Free aur bina upload ke banana possible nahi hai, isliye yahan nahi diye gaye.</p>
+</div>
+</div>
+
+<div id="page" class="wrap page hidden"></div>
+
+<footer><div class="wrap">
+  <div class="c1">✂️ ClipKaro - files stay on your phone. No upload, no watermark, no sign-up.</div>
+  <div class="c2">Design and prepare by Datta Prabhu Chillal</div>
+  <div class="c3">Made in India 🇮🇳</div>
+</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js"></script>
+<script>
+"use strict";
+/* ---------- data ---------- */
+const TOOLS = [
+ {id:"video-trimmer", cat:"Video", ic:"✂️", t:"Video Trimmer", d:"Video ko cut karo (start-end)"},
+ {id:"video-compressor", cat:"Video", ic:"🗜️", t:"Video Compressor", d:"Size chhota karo, WhatsApp ke liye"},
+ {id:"video-converter", cat:"Video", ic:"🔄", t:"Video Converter", d:"MP4 / WebM mein badlo"},
+ {id:"video-to-mp3", cat:"Video", ic:"🎵", t:"Video to MP3", d:"Video se audio nikalo"},
+ {id:"video-to-gif", cat:"Video", ic:"🎞️", t:"Video to GIF", d:"Chhota clip GIF banao"},
+ {id:"remove-audio", cat:"Video", ic:"🔇", t:"Remove Audio", d:"Video ko mute karo"},
+ {id:"video-volume", cat:"Video", ic:"🔊", t:"Video Volume", d:"Awaaz badhao ya ghatao"},
+ {id:"video-speed", cat:"Video", ic:"⏩", t:"Video Speed", d:"0.5x se 2x tak"},
+ {id:"video-rotate", cat:"Video", ic:"🔃", t:"Rotate / Flip Video", d:"Seedha ya ulta karo"},
+ {id:"add-audio", cat:"Video", ic:"🎼", t:"Add Audio to Video", d:"Video par gaana/awaaz dalo"},
+ {id:"photo-to-video", cat:"Video", ic:"🖼️", t:"Photo + Audio to Video", d:"1 photo + gaana = video"},
+ {id:"audio-cutter", cat:"Audio", ic:"✂️", t:"Audio Cutter", d:"Gaana/audio cut karo"},
+ {id:"audio-converter", cat:"Audio", ic:"🔄", t:"Audio Converter", d:"MP3 / WAV / M4A / OGG"},
+ {id:"audio-compressor", cat:"Audio", ic:"🗜️", t:"Compress Audio", d:"Audio size chhota karo"},
+ {id:"ringtone-maker", cat:"Audio", ic:"📱", t:"Ringtone Maker", d:"30 sec iPhone ringtone (M4R)"},
+ {id:"audio-speed", cat:"Audio", ic:"⏩", t:"Audio Speed", d:"Slow ya fast karo"},
+ {id:"vocal-remover", cat:"Audio", ic:"🎤", t:"Vocal Remover (basic)", d:"Karaoke style, center voice hatata hai"},
+ {id:"noise-reducer", cat:"Audio", ic:"🧹", t:"Noise Reducer (basic)", d:"Halka background saaf karo"},
+ {id:"image-compressor", cat:"Photo", ic:"🗜️", t:"Image Compressor", d:"Photo size chhota karo"},
+ {id:"image-resizer", cat:"Photo", ic:"📐", t:"Image Resizer", d:"Width/height badlo"},
+ {id:"image-converter", cat:"Photo", ic:"🔄", t:"Image Converter", d:"JPG / PNG / WebP"},
+ {id:"heic-to-jpg", cat:"Photo", ic:"📸", t:"HEIC to JPG", d:"iPhone photo ko JPG banao"},
+ {id:"passport-photo", cat:"Photo", ic:"🪪", t:"Passport Photo", d:"2x2 inch passport size"},
+ {id:"bg-remover", cat:"Photo", ic:"🧍", t:"Background Remover", d:"Photo ka background hatao"},
+ {id:"text-to-speech", cat:"Voice", ic:"🗣️", t:"Text to Speech", d:"21 bhasha mein AI awaaz + MP3"},
+];
+const NOTPOSSIBLE = [
+ {t:"Video Translator / Language Changer", d:"Video ki boli ko dusri language mein badalna"},
+ {t:"AI Dubbing (dub video to Hindi etc.)", d:"Video ko AI voice mein dub karna"},
+ {t:"Subtitle Generator / Auto Captions", d:"Speech sun kar khud subtitles banana"},
+ {t:"Transcribe Audio to Text / Podcast Transcript / Lecture Notes", d:"Audio ko text mein likhna"},
+ {t:"AI Shorts / Reel Maker", d:"Lambi video se best clips khud chunna"},
+ {t:"AI Video Editor / Text to Video", d:"Text se ya AI se video banana"},
+ {t:"Perfect Vocal / Music Removal (studio quality)", d:"Voice aur music ko bilkul alag karna - hamara basic vocal remover hai, par AI jaisa perfect nahi"},
+];
+
+/* ---------- ffmpeg ---------- */
+const CORE = "https://cdn.jsdelivr.net/npm/@ffmpeg/core-st@0.11.0/dist/ffmpeg-core.js";
+let ff=null, ffLoading=null;
+function getFF(){
+  if(ff && ff.isLoaded()) return Promise.resolve(ff);
+  if(ffLoading) return ffLoading;
+  ff = FFmpeg.createFFmpeg({ corePath: CORE, mainName: "main", log:false });
+  ffLoading = ff.load().then(()=>ff).catch(e=>{ ff=null; ffLoading=null; throw new Error("Engine load nahi hua. Internet check karke dobara try karo."); });
+  return ffLoading;
+}
+async function ffRun(files, args, outName, mime, setStatus, setProg){
+  let lastErr=null;
+  for(let attempt=1; attempt<=2; attempt++){
+    try{
+      setStatus(attempt>1 ? "Dobara try ho raha hai..." : "Engine load ho raha hai (pehli baar ~25MB download, thoda time lagega)...");
+      const ffmpeg = await getFF();
+      ffmpeg.setProgress(({ratio})=>{ if(ratio>0 && ratio<=1) setProg(ratio); });
+      for(const [n,f] of files) ffmpeg.FS("writeFile", n, await FFmpeg.fetchFile(f));
+      setStatus("Processing... phone par chal raha hai, band mat karo");
+      await ffmpeg.run(...args);
+      let data;
+      try{ data = ffmpeg.FS("readFile", outName); }
+      catch(e){ throw new Error("Process fail hua. File format check karo ya chhota file try karo."); }
+      for(const [n] of files){ try{ ffmpeg.FS("unlink", n); }catch(e){} }
+      try{ ffmpeg.FS("unlink", outName); }catch(e){}
+      return new Blob([data.buffer], {type:mime});
+    }catch(e){
+      lastErr = e;
+      console.log("ffRun attempt "+attempt+" failed:", e && (e.message||e));
+      try{ if(ff) ff.exit(); }catch(_){}
+      ff=null; ffLoading=null;
+    }
+  }
+  if(lastErr && /Engine load|Process fail/.test(lastErr.message||"")) throw lastErr;
+  throw new Error("Process fail hua. File format check karo ya chhota file try karo.");
+}
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+function parseTime(v){
+  v=(v||"").trim(); if(!v) return 0;
+  if(/^\d+(\.\d+)?$/.test(v)) return parseFloat(v);
+  const p=v.split(":").map(Number);
+  if(p.length===2) return p[0]*60+p[1];
+  if(p.length===3) return p[0]*3600+p[1]*60+p[2];
+  return NaN;
+}
+function fmtSize(b){ return b>1048576 ? (b/1048576).toFixed(1)+" MB" : Math.round(b/1024)+" KB"; }
+function ext(n){ const m=(n||"").match(/\.(\w+)$/); return m?m[1].toLowerCase():"bin"; }
+
+function filePicker(label, accept, key){
+  return `<label class="f">${label}</label>
+  <div class="drop" id="drop-${key}">Tap karke file chuno<br><b>${accept.includes("video")?"Video":accept.includes("audio")?"Audio":"Photo"}</b></div>
+  <input type="file" id="file-${key}" accept="${accept}">
+  <div class="hint" id="name-${key}"></div>`;
+}
+function bindPicker(key){
+  const d=$("#drop-"+key), i=$("#file-"+key);
+  d.addEventListener("click",()=>i.click());
+  i.addEventListener("change",()=>{
+    if(i.files[0]){ d.classList.add("sel"); d.innerHTML="✅ "+i.files[0].name; $("#name-"+key).textContent=fmtSize(i.files[0].size); }
+  });
+}
+function scaffold(title, sub, bodyHtml){
+  $("#home").classList.add("hidden"); $("#page").classList.remove("hidden");
+  $("#page").innerHTML = `<a class="back" href="#/">← Saare tools</a>
+    <h2>${title}</h2><p class="sub">${sub}</p>
+    <div class="panel">${bodyHtml}
+      <div class="prog" id="prog"><div></div></div>
+      <div class="status" id="status"></div>
+      <div class="err" id="err"></div>
+      <div class="result" id="result"></div>
+    </div>`;
+  window.scrollTo(0,0);
+}
+function setStatus(t){ $("#status").textContent=t; }
+function setProg(p){ const el=$("#prog"); el.style.display="block"; el.firstElementChild.style.width=Math.round(p*100)+"%"; }
+function showErr(m){ const e=$("#err"); e.style.display="block"; e.textContent="⚠️ "+m; setStatus(""); }
+function showResult(blob, fname, previewTag){
+  const r=$("#result"); r.style.display="block";
+  const url=URL.createObjectURL(blob);
+  let prev="";
+  if(previewTag==="video") prev=`<video controls playsinline src="${url}"></video>`;
+  else if(previewTag==="audio") prev=`<audio controls src="${url}"></audio>`;
+  else if(previewTag==="img") prev=`<img src="${url}" alt="">`;
+  r.innerHTML = prev+`<a href="${url}" download="${fname}">⬇️ Download ${fname} (${fmtSize(blob.size)})</a>
+    <div class="meta">iPhone: Download dabao, phir "Save to Files" ya Photos mein save karo</div>`;
+  setStatus("Ho gaya ✅"); setProg(1);
+}
+async function runFFTool(btn, files, args, outName, mime, previewTag){
+  btn.disabled=true;
+  $("#err").style.display="none"; $("#result").style.display="none"; setProg(0.02); $("#prog").style.display="block";
+  try{
+    const blob = await ffRun(files, args, outName, mime, setStatus, setProg);
+    showResult(blob, outName, previewTag);
+  }catch(e){ showErr(e.message||"Kuch gadbad ho gayi. Dobara try karo."); }
+  finally{ btn.disabled=false; }
+}
+
+/* ---------- tool pages ---------- */
+const PAGES = {};
+
+function timeInputs(){
+  return `<div class="row">
+    <div><label class="f">Start (sec ya 1:20)</label><input type="text" id="t0" inputmode="decimal" placeholder="0"></div>
+    <div><label class="f">End (sec ya 1:20)</label><input type="text" id="t1" inputmode="decimal" placeholder="30"></div>
+  </div>`;
+}
+function getTimes(){
+  const a=parseTime($("#t0").value), b=parseTime($("#t1").value);
+  if(isNaN(a)||isNaN(b)||b<=a) throw new Error("Start/end sahi likho (jaise 0 aur 30, ya 1:20).");
+  return [a,b];
+}
+
+PAGES["video-trimmer"] = () => {
+  scaffold("Video Trimmer","Video ka start aur end time do, beech ka part milega. Fast copy mode.",
+    filePicker("Video chuno","video/*","v") + timeInputs() +
+    `<button class="btn" id="go">✂️ Trim karo</button>
+     <p class="hint">Note: copy mode fast hai par cut exact frame par nahi, paas ke point par ho sakta hai.</p>`);
+  bindPicker("v");
+  $("#go").onclick=()=>{ const f=$("#file-v").files[0]; if(!f) return showErr("Pehle video chuno.");
+    let t; try{t=getTimes();}catch(e){return showErr(e.message);}
+    const out="trimmed."+ext(f.name).replace(/mov|webm|mkv/,"mp4");
+    runFFTool($("#go"), [["in."+ext(f.name),f]], ["-ss",""+t[0],"-i","in."+ext(f.name),"-t",""+(t[1]-t[0]),"-c","copy",out], out, "video/mp4","video"); };
+};
+
+PAGES["video-compressor"] = () => {
+  scaffold("Video Compressor","Video ka size chhota karo. Bade video par time lagega.",
+    filePicker("Video chuno","video/*","v") +
+    `<label class="f">Kitna chhota?</label>
+     <select id="q"><option value="m">Medium (720p) - best balance</option><option value="s">Bahut chhota (480p) - WhatsApp status</option><option value="h">Halka chhota (1080p) - best quality</option></select>
+     <button class="btn" id="go">🗜️ Compress karo</button>
+     <p class="note">Bada video (5 min+) phone par slow ho sakta hai. Tab tak page khula rakho.</p>`);
+  bindPicker("v");
+  $("#go").onclick=()=>{ const f=$("#file-v").files[0]; if(!f) return showErr("Pehle video chuno.");
+    const q=$("#q").value;
+    const cfg = q==="s" ? ["scale=-2:480","35"] : q==="h" ? ["scale=-2:1080","26"] : ["scale=-2:720","30"];
+    runFFTool($("#go"), [["in."+ext(f.name),f]], ["-i","in."+ext(f.name),"-vf",cfg[0],"-c:v","libx264","-crf",cfg[1],"-preset","veryfast","-c:a","aac","-b:a","96k","compressed.mp4"], "compressed.mp4","video/mp4","video"); };
+};
+
+PAGES["video-converter"] = () => {
+  scaffold("Video Converter","MOV, WebM, MKV, AVI ko MP4 banao (ya WebM).",
+    filePicker("Video chuno","video/*","v") +
+    `<label class="f">Format</label><select id="fmt"><option value="mp4">MP4 (sab jagah chalta hai)</option><option value="webm">WebM</option></select>
+     <button class="btn" id="go">🔄 Convert karo</button>`);
+  bindPicker("v");
+  $("#go").onclick=()=>{ const f=$("#file-v").files[0]; if(!f) return showErr("Pehle video chuno.");
+    const fmt=$("#fmt").value;
+    const args = fmt==="webm" ? ["-i","in."+ext(f.name),"-c:v","libvpx-vp9","-crf","32","-b:v","0","-c:a","libopus","out.webm"]
+                              : ["-i","in."+ext(f.name),"-c:v","libx264","-crf","23","-preset","veryfast","-c:a","aac","out.mp4"];
+    runFFTool($("#go"), [["in."+ext(f.name),f]], args, "out."+fmt, fmt==="webm"?"video/webm":"video/mp4","video"); };
+};
+
+PAGES["video-to-mp3"] = () => {
+  scaffold("Video to MP3","Video mein se sirf awaaz (MP3) nikalo.",
+    filePicker("Video chuno","video/*","v") +
+    `<button class="btn" id="go">🎵 MP3 nikalo</button>`);
+  bindPicker("v");
+  $("#go").onclick=()=>{ const f=$("#file-v").files[0]; if(!f) return showErr("Pehle video chuno.");
+    runFFTool($("#go"), [["in."+ext(f.name),f]], ["-i","in."+ext(f.name),"-vn","-b:a","192k","audio.mp3"], "audio.mp3","audio/mpeg","audio"); };
+};
+
+PAGES["video-to-gif"] = () => {
+  scaffold("Video to GIF","Video ke shuru ke seconds ko GIF banao.",
+    filePicker("Video chuno","video/*","v") +
+    `<div class="row">
+      <div><label class="f">Start (sec)</label><input type="text" id="t0" inputmode="decimal" placeholder="0"></div>
+      <div><label class="f">Kitne sec ka GIF (max 10)</label><input type="text" id="len" inputmode="decimal" placeholder="5"></div>
+    </div>
+    <button class="btn" id="go">🎞️ GIF banao</button>`);
+  bindPicker("v");
+  $("#go").onclick=()=>{ const f=$("#file-v").files[0]; if(!f) return showErr("Pehle video chuno.");
+    const s=parseTime($("#t0").value)||0; let len=parseTime($("#len").value)||5; if(len>10)len=10;
+    runFFTool($("#go"), [["in."+ext(f.name),f]], ["-ss",""+s,"-i","in."+ext(f.name),"-t",""+len,"-vf","fps=10,scale=420:-1:flags=lanczos","clip.gif"], "clip.gif","image/gif","img"); };
+};
+
+PAGES["remove-audio"] = () => {
+  scaffold("Remove Audio from Video","Video ki awaaz hatao, silent video milega.",
+    filePicker("Video chuno","video/*","v") +
+    `<button class="btn" id="go">🔇 Audio hatao</button>`);
+  bindPicker("v");
+  $("#go").onclick=()=>{ const f=$("#file-v").files[0]; if(!f) return showErr("Pehle video chuno.");
+    runFFTool($("#go"), [["in."+ext(f.name),f]], ["-i","in."+ext(f.name),"-c:v","copy","-an","silent.mp4"], "silent.mp4","video/mp4","video"); };
+};
+
+PAGES["video-volume"] = () => {
+  scaffold("Video Volume","Video ki awaaz badhao ya ghatao.",
+    filePicker("Video chuno","video/*","v") +
+    `<label class="f">Volume</label><select id="v"><option value="0.5">50% (aadhi)</option><option value="1.5">150%</option><option value="2" selected>200% (double)</option><option value="3">300%</option></select>
+    <button class="btn" id="go">🔊 Lagao</button>`);
+  bindPicker("v");
+  $("#go").onclick=()=>{ const f=$("#file-v").files[0]; if(!f) return showErr("Pehle video chuno.");
+    runFFTool($("#go"), [["in."+ext(f.name),f]], ["-i","in."+ext(f.name),"-c:v","copy","-af","volume="+$("#v").value,"louder.mp4"], "louder.mp4","video/mp4","video"); };
+};
+
+PAGES["video-speed"] = () => {
+  scaffold("Video Speed","Video ko slow ya fast karo (awaaz bhi saath badlegi).",
+    filePicker("Video chuno","video/*","v") +
+    `<label class="f">Speed</label><select id="s"><option value="0.5">0.5x (slow motion)</option><option value="0.75">0.75x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2" selected>2x (fast)</option></select>
+    <button class="btn" id="go">⏩ Lagao</button>`);
+  bindPicker("v");
+  $("#go").onclick=()=>{ const f=$("#file-v").files[0]; if(!f) return showErr("Pehle video chuno.");
+    const x=$("#s").value;
+    runFFTool($("#go"), [["in."+ext(f.name),f]], ["-i","in."+ext(f.name),"-filter_complex","[0:v]setpts=PTS/"+x+"[v];[0:a]atempo="+x+"[a]","-map","[v]","-map","[a]","-c:v","libx264","-preset","veryfast","-crf","23","speed.mp4"], "speed.mp4","video/mp4","video"); };
+};
+
+PAGES["video-rotate"] = () => {
+  scaffold("Rotate / Flip Video","Ulti ya tedhi video ko seedha karo.",
+    filePicker("Video chuno","video/*","v") +
+    `<label class="f">Kaise ghumao?</label><select id="r">
+      <option value="transpose=1">90° right</option><option value="transpose=2">90° left</option>
+      <option value="hflip,vflip">180° (ulta)</option><option value="hflip">Mirror (left-right)</option><option value="vflip">Flip (up-down)</option></select>
+    <button class="btn" id="go">🔃 Lagao</button>`);
+  bindPicker("v");
+  $("#go").onclick=()=>{ const f=$("#file-v").files[0]; if(!f) return showErr("Pehle video chuno.");
+    runFFTool($("#go"), [["in."+ext(f.name),f]], ["-i","in."+ext(f.name),"-vf",$("#r").value,"-c:v","libx264","-preset","veryfast","-crf","20","-c:a","copy","rotated.mp4"], "rotated.mp4","video/mp4","video"); };
+};
+
+PAGES["add-audio"] = () => {
+  scaffold("Add Audio to Video","Video par apna gaana ya awaaz dalo (video ki purani awaaz hat jayegi).",
+    filePicker("Video chuno","video/*","v") + filePicker("Audio chuno (gaana/voice)","audio/*","a") +
+    `<button class="btn" id="go">🎼 Jodo</button>
+    <p class="hint">Video jitni lambi, utna hi audio lagega (shortest).</p>`);
+  bindPicker("v"); bindPicker("a");
+  $("#go").onclick=()=>{ const v=$("#file-v").files[0], a=$("#file-a").files[0];
+    if(!v||!a) return showErr("Video aur audio dono chuno.");
+    runFFTool($("#go"), [["v."+ext(v.name),v],["a."+ext(a.name),a]], ["-i","v."+ext(v.name),"-i","a."+ext(a.name),"-c:v","copy","-map","0:v:0","-map","1:a:0","-shortest","withaudio.mp4"], "withaudio.mp4","video/mp4","video"); };
+};
+
+PAGES["photo-to-video"] = () => {
+  scaffold("Photo + Audio to Video","Ek photo aur ek gaana mil kar video banega - status/YouTube ke liye.",
+    filePicker("Photo chuno","image/*","p") + filePicker("Audio chuno","audio/*","a") +
+    `<button class="btn" id="go">🖼️ Video banao</button>`);
+  bindPicker("p"); bindPicker("a");
+  $("#go").onclick=()=>{ const p=$("#file-p").files[0], a=$("#file-a").files[0];
+    if(!p||!a) return showErr("Photo aur audio dono chuno.");
+    runFFTool($("#go"), [["p."+ext(p.name),p],["a."+ext(a.name),a]], ["-loop","1","-i","p."+ext(p.name),"-i","a."+ext(a.name),"-c:v","libx264","-tune","stillimage","-c:a","aac","-b:a","128k","-pix_fmt","yuv420p","-shortest","photovideo.mp4"], "photovideo.mp4","video/mp4","video"); };
+};
+
+PAGES["audio-cutter"] = () => {
+  scaffold("Audio Cutter","Gaane ya audio ka favourite part kaato.",
+    filePicker("Audio chuno","audio/*","a") + timeInputs() +
+    `<button class="btn" id="go">✂️ Cut karo</button>`);
+  bindPicker("a");
+  $("#go").onclick=()=>{ const f=$("#file-a").files[0]; if(!f) return showErr("Pehle audio chuno.");
+    let t; try{t=getTimes();}catch(e){return showErr(e.message);}
+    runFFTool($("#go"), [["in."+ext(f.name),f]], ["-ss",""+t[0],"-i","in."+ext(f.name),"-t",""+(t[1]-t[0]),"-b:a","192k","cut.mp3"], "cut.mp3","audio/mpeg","audio"); };
+};
+
+PAGES["audio-converter"] = () => {
+  scaffold("Audio Converter","Audio ko MP3, WAV, M4A ya OGG mein badlo.",
+    filePicker("Audio chuno","audio/*","a") +
+    `<label class="f">Format</label><select id="fmt"><option value="mp3">MP3</option><option value="m4a">M4A (iPhone)</option><option value="wav">WAV</option><option value="ogg">OGG</option></select>
+    <button class="btn" id="go">🔄 Convert karo</button>`);
+  bindPicker("a");
+  $("#go").onclick=()=>{ const f=$("#file-a").files[0]; if(!f) return showErr("Pehle audio chuno.");
+    const fmt=$("#fmt").value;
+    const args = fmt==="wav" ? ["-i","in."+ext(f.name),"out.wav"] : fmt==="ogg" ? ["-i","in."+ext(f.name),"-c:a","libvorbis","-q:a","5","out.ogg"] : ["-i","in."+ext(f.name),"-c:a",fmt==="m4a"?"aac":"libmp3lame","-b:a","192k","out."+fmt];
+    runFFTool($("#go"), [["in."+ext(f.name),f]], args, "out."+fmt, fmt==="wav"?"audio/wav":"audio/"+(fmt==="ogg"?"ogg":"mpeg"),"audio"); };
+};
+
+PAGES["audio-compressor"] = () => {
+  scaffold("Compress Audio","Audio file ka size chhota karo.",
+    filePicker("Audio chuno","audio/*","a") +
+    `<label class="f">Quality</label><select id="b"><option value="128k">128k - acchi quality</option><option value="96k" selected>96k - balance</option><option value="64k">64k - bahut chhota (voice ke liye)</option></select>
+    <button class="btn" id="go">🗜️ Compress karo</button>`);
+  bindPicker("a");
+  $("#go").onclick=()=>{ const f=$("#file-a").files[0]; if(!f) return showErr("Pehle audio chuno.");
+    runFFTool($("#go"), [["in."+ext(f.name),f]], ["-i","in."+ext(f.name),"-b:a",$("#b").value,"small.mp3"], "small.mp3","audio/mpeg","audio"); };
+};
+
+PAGES["ringtone-maker"] = () => {
+  scaffold("Ringtone Maker","Gaane ka best part 30 second ki iPhone ringtone (M4R) banao. GarageBand se set hoti hai.",
+    filePicker("Gaana chuno","audio/*","a") +
+    `<label class="f">Kahan se shuru (sec ya 1:20)</label><input type="text" id="t0" inputmode="decimal" placeholder="0">
+    <button class="btn" id="go">📱 Ringtone banao</button>
+    <p class="hint">M4R file iPhone par GarageBand app se ringtone ban jati hai (free Apple app).</p>`);
+  bindPicker("a");
+  $("#go").onclick=()=>{ const f=$("#file-a").files[0]; if(!f) return showErr("Pehle gaana chuno.");
+    const s=parseTime($("#t0").value)||0;
+    runFFTool($("#go"), [["in."+ext(f.name),f]], ["-ss",""+s,"-i","in."+ext(f.name),"-t","30","-c:a","aac","-b:a","128k","-f","ipod","ringtone.m4r"], "ringtone.m4r","audio/mp4","audio"); };
+};
+
+PAGES["audio-speed"] = () => {
+  scaffold("Audio Speed","Gaana ya voice note ko slow / fast suno.",
+    filePicker("Audio chuno","audio/*","a") +
+    `<label class="f">Speed</label><select id="s"><option value="0.5">0.5x (slow)</option><option value="0.75">0.75x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x (fast)</option></select>
+    <button class="btn" id="go">⏩ Lagao</button>`);
+  bindPicker("a");
+  $("#go").onclick=()=>{ const f=$("#file-a").files[0]; if(!f) return showErr("Pehle audio chuno.");
+    runFFTool($("#go"), [["in."+ext(f.name),f]], ["-i","in."+ext(f.name),"-filter:a","atempo="+$("#s").value,"-b:a","192k","speed.mp3"], "speed.mp3","audio/mpeg","audio"); };
+};
+
+PAGES["vocal-remover"] = () => {
+  scaffold("Vocal Remover (basic)","Karaoke style: gaane ki center voice kam karke music rakhta hai.",
+    filePicker("Gaana chuno","audio/*","a") +
+    `<button class="btn" id="go">🎤 Voice hatao</button>
+    <p class="note">Basic technique hai - zyada tar gaano mein voice beech (center) mein hoti hai, use hatata hai. AI jaise perfect nahi, par kaam ka hai.</p>`);
+  bindPicker("a");
+  $("#go").onclick=()=>{ const f=$("#file-a").files[0]; if(!f) return showErr("Pehle gaana chuno.");
+    runFFTool($("#go"), [["in."+ext(f.name),f]], ["-i","in."+ext(f.name),"-af","pan=stereo|c0=0.5*c0-0.5*c1|c1=-0.5*c0+0.5*c1","-b:a","192k","karaoke.mp3"], "karaoke.mp3","audio/mpeg","audio"); };
+};
+
+PAGES["noise-reducer"] = () => {
+  scaffold("Noise Reducer (basic)","Voice recording ka halka background shor (fan, hawa) kam karta hai.",
+    filePicker("Audio/Video chuno","audio/*,video/*","a") +
+    `<button class="btn" id="go">🧹 Saaf karo</button>
+    <p class="note">Basic filter hai. Bahut tez shor ya AI-level cleaning possible nahi hai free mein.</p>`);
+  bindPicker("a");
+  $("#go").onclick=()=>{ const f=$("#file-a").files[0]; if(!f) return showErr("Pehle file chuno.");
+    runFFTool($("#go"), [["in."+ext(f.name),f]], ["-i","in."+ext(f.name),"-af","highpass=f=150,lowpass=f=8000,afftdn=nf=-25","-b:a","192k","clean.mp3"], "clean.mp3","audio/mpeg","audio"); };
+};
+
+/* ---------- photo tools (canvas) ---------- */
+function loadHeic2any(){ return window.heic2any?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement("script");s.src="heic2any.min.js";s.onload=res;s.onerror=()=>rej(new Error("HEIC library load nahi hui."));document.head.appendChild(s);}); }
+async function loadImg(file){ if(/\.(heic|heif)$/i.test(file.name||"")||/image\/hei[cf]/.test(file.type||"")){ try{ await loadHeic2any(); const o=await window.heic2any({blob:file,toType:"image/jpeg",quality:0.92}); file=Array.isArray(o)?o[0]:o; }catch(e){ throw new Error("HEIC nahi khuli. Photo ko Photos app se JPG share karke try karo."); } }
+  return loadImgRaw(file); }
+function loadImgRaw(file){ return new Promise((res,rej)=>{ const u=URL.createObjectURL(file); const i=new Image(); i.onload=()=>res(i); i.onerror=()=>rej(new Error("Photo nahi khuli. Format check karo.")); i.src=u; }); }
+function canvasOut(img,w,h,type,q){ const c=document.createElement("canvas"); c.width=w; c.height=h; c.getContext("2d").drawImage(img,0,0,w,h);
+  return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("Convert nahi hua.")),type,q)); }
+
+PAGES["image-compressor"] = () => {
+  scaffold("Image Compressor","Photo ka size chhota karo, quality apne hisaab se.",
+    filePicker("Photo chuno","image/*","p") +
+    `<label class="f">Quality: <span id="qv">70</span>%</label><input type="range" id="q" min="10" max="95" value="70" style="width:100%">
+    <button class="btn" id="go">🗜️ Compress karo</button>`);
+  bindPicker("p");
+  $("#q").oninput=()=>$("#qv").textContent=$("#q").value;
+  $("#go").onclick=async ()=>{ const f=$("#file-p").files[0]; if(!f) return showErr("Pehle photo chuno.");
+    $("#go").disabled=true; try{ setStatus("Ho raha hai...");
+      const img=await loadImg(f); const blob=await canvasOut(img,img.naturalWidth,img.naturalHeight,"image/jpeg",$("#q").value/100);
+      showResult(blob,"photo-small.jpg","img");
+      $("#result").insertAdjacentHTML("beforeend",`<div class="meta">Pehle: ${fmtSize(f.size)} → Ab: ${fmtSize(blob.size)}</div>`);
+    }catch(e){showErr(e.message);} finally{$("#go").disabled=false;} };
+};
+
+PAGES["image-resizer"] = () => {
+  scaffold("Image Resizer","Photo ki size (pixels) badlo.",
+    filePicker("Photo chuno","image/*","p") +
+    `<label class="f">Nayi width (pixels)</label><input type="number" id="w" inputmode="numeric" placeholder="1080">
+    <button class="btn" id="go">📐 Resize karo</button>`);
+  bindPicker("p");
+  $("#go").onclick=async ()=>{ const f=$("#file-p").files[0]; if(!f) return showErr("Pehle photo chuno.");
+    const w=parseInt($("#w").value); if(!w||w<10) return showErr("Width likho (jaise 1080).");
+    $("#go").disabled=true; try{ setStatus("Ho raha hai...");
+      const img=await loadImg(f); const h=Math.round(img.naturalHeight*w/img.naturalWidth);
+      const blob=await canvasOut(img,w,h,"image/jpeg",0.92); showResult(blob,"resized.jpg","img");
+    }catch(e){showErr(e.message);} finally{$("#go").disabled=false;} };
+};
+
+PAGES["image-converter"] = () => {
+  scaffold("Image Converter","PNG, JPG, WebP mein convert karo.",
+    filePicker("Photo chuno","image/*","p") +
+    `<label class="f">Format</label><select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select>
+    <button class="btn" id="go">🔄 Convert karo</button>`);
+  bindPicker("p");
+  $("#go").onclick=async ()=>{ const f=$("#file-p").files[0]; if(!f) return showErr("Pehle photo chuno.");
+    $("#go").disabled=true; try{ setStatus("Ho raha hai...");
+      const img=await loadImg(f); const t=$("#fmt").value; const e=t.split("/")[1].replace("jpeg","jpg");
+      const blob=await canvasOut(img,img.naturalWidth,img.naturalHeight,t,0.92); showResult(blob,"photo."+e,"img");
+    }catch(e){showErr(e.message);} finally{$("#go").disabled=false;} };
+};
+
+PAGES["heic-to-jpg"] = () => {
+  scaffold("HEIC to JPG","iPhone ki HEIC photo ko JPG banao - sab jagah chalta hai.",
+    filePicker("HEIC photo chuno","image/heic,image/heif,image/*","p") +
+    `<button class="btn" id="go">📸 JPG banao</button>
+    <p class="hint">Ye tool iPhone Safari par sabse accha kaam karta hai.</p>`);
+  bindPicker("p");
+  $("#go").onclick=async ()=>{ const f=$("#file-p").files[0]; if(!f) return showErr("Pehle photo chuno.");
+    $("#go").disabled=true; try{ setStatus("Ho raha hai...");
+      const img=await loadImg(f); const blob=await canvasOut(img,img.naturalWidth,img.naturalHeight,"image/jpeg",0.92); showResult(blob,"photo.jpg","img");
+    }catch(e){showErr("HEIC nahi khuli. iPhone Safari mein try karo, ya photo ko pehle Photos app se JPG mein share karo.");} finally{$("#go").disabled=false;} };
+};
+
+PAGES["passport-photo"] = () => {
+  scaffold("Passport Photo","Photo se 2x2 inch (600x600 px) passport size photo. Center se square cut hota hai.",
+    filePicker("Photo chuno (face seedha ho)","image/*","p") +
+    `<button class="btn" id="go">🪪 Passport photo banao</button>
+    <p class="hint">Print ke liye: 600x600 px = 2x2 inch at 300 DPI. Face photo ke center mein hona chahiye.</p>`);
+  bindPicker("p");
+  $("#go").onclick=async ()=>{ const f=$("#file-p").files[0]; if(!f) return showErr("Pehle photo chuno.");
+    $("#go").disabled=true; try{ setStatus("Ho raha hai...");
+      const img=await loadImg(f);
+      const s=Math.min(img.naturalWidth,img.naturalHeight);
+      const sx=(img.naturalWidth-s)/2, sy=Math.max(0,(img.naturalHeight-s)/2 - s*0.12);
+      const c=document.createElement("canvas"); c.width=600; c.height=600;
+      const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,600,600);
+      x.drawImage(img,sx,sy,s,s,0,0,600,600);
+      const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",0.95)); showResult(blob,"passport-photo.jpg","img");
+    }catch(e){showErr(e.message);} finally{$("#go").disabled=false;} };
+};
+
+PAGES["bg-remover"] = () => {
+  scaffold("Background Remover","Photo ka background hatao, PNG milega. AI phone par hi chalta hai.",
+    filePicker("Photo chuno","image/*","p") +
+    `<button class="btn" id="go">🧍 Background hatao</button>
+    <p class="note">Pehli baar ~40MB AI model download hoga (free). 1-2 min lag sakte hain, page khula rakho.</p>`);
+  bindPicker("p");
+  $("#go").onclick=async ()=>{ const f=$("#file-p").files[0]; if(!f) return showErr("Pehle photo chuno.");
+    $("#go").disabled=true; $("#prog").style.display="block"; setProg(0.1); setStatus("AI model load ho raha hai...");
+    try{
+      const mod = await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm");
+      setStatus("Background hataya ja raha hai..."); setProg(0.5);
+      const blob = await mod.removeBackground(f, {output:{format:"image/png"}});
+      showResult(blob,"no-background.png","img");
+    }catch(e){ showErr("Abhi nahi ho paya (phone memory ya network). Chhoti photo se dobara try karo."); }
+    finally{ $("#go").disabled=false; } };
+};
+
+/* ---------- TTS (Kokoro English + MMS multilingual + Piper sherpa) ---------- */
+const KOKORO_VOICES = [
+ ["af_heart","Heart","Woman","US",1],["af_bella","Bella","Woman","US"],["af_nicole","Nicole","Woman","US"],["af_sarah","Sarah","Woman","US"],["af_sky","Sky","Woman","US"],["af_alloy","Alloy","Woman","US"],["af_aoede","Aoede","Woman","US"],["af_jessica","Jessica","Woman","US"],["af_kore","Kore","Woman","US"],["af_nova","Nova","Woman","US"],["af_river","River","Woman","US"],
+ ["am_michael","Michael","Man","US"],["am_adam","Adam","Man","US"],["am_fenrir","Fenrir","Man","US"],["am_puck","Puck","Man","US"],["am_liam","Liam","Man","US"],["am_echo","Echo","Man","US"],["am_eric","Eric","Man","US"],["am_onyx","Onyx","Man","US"],["am_santa","Santa","Man","US"],
+ ["bf_emma","Emma","Woman","UK"],["bf_isabella","Isabella","Woman","UK"],["bf_alice","Alice","Woman","UK"],["bf_lily","Lily","Woman","UK"],
+ ["bm_george","George","Man","UK"],["bm_lewis","Lewis","Man","UK"],["bm_daniel","Daniel","Man","UK"],["bm_fable","Fable","Man","UK"]
+];
+const TTS_LANGS = {
+ eng:{tab:"English", engine:"kokoro", mb:"~90MB",
+   sample:"Hello! This is a voice preview.",
+   example:"Hello friends! Welcome to ClipKaro. Here you can turn your text into voice for free and download the MP3."},
+ hin:{tab:"हिन्दी", engine:"mms", repo:"Xenova/mms-tts-hin", mb:"~40MB", voices:[["AI Voice · Woman/Man · Hindi",0]],
+   sample:"नमस्ते! यह आवाज़ का नमूना है।",
+   example:"नमस्ते दोस्तों! क्लिपकारो में आपका स्वागत है। यहाँ आप मुफ्त में अपना टेक्स्ट आवाज़ में बदल सकते हैं और MP3 डाउनलोड कर सकते हैं।"},
+ tam:{tab:"தமிழ்", engine:"mms-local", model:"mms-tts-tam-v2", mb:"~37MB", voices:[["AI Voice · Woman/Man · Tamil",0]],
+   sample:"வணக்கம்! இது குரல் மாதிரி.",
+   example:"வணக்கம் நண்பர்களே! கிளிப்காரோவுக்கு வரவேற்கிறோம். இங்கே உங்கள் உரையை இலவசமாக குரலாக மாற்றி MP3 டவுன்லோடு செய்யலாம்."},
+ tel:{tab:"తెలుగు", engine:"mms", repo:"ravivarmapatturi/vayyuedge-mms-tts-tel-onnx", opts:{dtype:"fp32"}, espeak:"te", mb:"~18MB", voices:[["Aurat 1 · Maya",0,"piper","te-maya"],["Aurat 2 · Padmavathi",0,"piper","te-padmavathi"],["Aadmi · Venkatesh",0,"piper","te-venkatesh"],["MMS AI · 114MB",0]],
+   sample:"నమస్తే! ఇది వాయిస్ నమూనా.",
+   example:"నమస్తే మిత్రులారా! క్లిప్ కారో కు స్వాగతం. ఇక్కడ మీరు మీ టెక్స్ట్ ను ఉచితంగా వాయిస్ గా మార్చుకోవచ్చు, MP3 డౌన్లోడ్ చేసుకోవచ్చు."},
+ ben:{tab:"বাংলা", engine:"mms-local", model:"mms-tts-ben-v2", mb:"~37MB", voices:[["AI Voice · Woman/Man · Bengali",0]],
+   sample:"নমস্কার! এটি একটি ভয়েস নমুনা।",
+   example:"নমস্কার বন্ধুরা! ক্লিপকারোতে স্বাগতম। এখানে আপনি ফ্রিতে টেক্সট থেকে ভয়েস বানাতে এবং MP3 ডাউনলোড করতে পারেন।"},
+ mar:{tab:"मराठी", engine:"mms-local", model:"mms-tts-mar-v2", dir:"mr", espeak:"mr", mb:"~22MB", voices:[["Aadmi · MMS AI",0],["Aurat 1 · AI",2,"piper"],["Aurat 2 · AI",6,"piper"]],
+   sample:"नमस्कार! हा आवाज नमुना आहे.",
+   example:"नमस्कार मित्रांनो! क्लिपकारोमध्ये स्वागत आहे. इथे तुम्ही मोफत टेक्स्टचे आवाजात रूपांतर करून MP3 डाउनलोड करू शकता."},
+ spa:{tab:"Español", engine:"mms", repo:"Xenova/mms-tts-spa", mb:"~40MB", voices:[["AI Voice · Woman/Man · Spanish",0]],
+   sample:"¡Hola! Esta es una muestra de voz.",
+   example:"¡Hola amigos! Bienvenidos a ClipKaro. Aquí puedes convertir tu texto en voz gratis y descargar el MP3."},
+ por:{tab:"Português", engine:"mms", repo:"Xenova/mms-tts-por", mb:"~40MB", voices:[["AI Voice · Woman/Man · Portuguese",0]],
+   sample:"Olá! Esta é uma amostra de voz.",
+   example:"Olá amigos! Bem-vindos ao ClipKaro. Aqui você pode converter seu texto em voz de graça e baixar o MP3."},
+ fra:{tab:"Français", engine:"mms", repo:"Xenova/mms-tts-fra", mb:"~40MB", voices:[["AI Voice · Woman/Man · French",0]],
+   sample:"Bonjour ! Ceci est un échantillon vocal.",
+   example:"Bonjour les amis ! Bienvenue sur ClipKaro. Ici vous pouvez transformer votre texte en voix gratuitement et télécharger le MP3."},
+ deu:{tab:"Deutsch", engine:"mms", repo:"Xenova/mms-tts-deu", mb:"~40MB", voices:[["AI Voice · Woman/Man · German",0]],
+   sample:"Hallo! Dies ist eine Stimmprobe.",
+   example:"Hallo Freunde! Willkommen bei ClipKaro. Hier kannst du deinen Text kostenlos in Sprache umwandeln und die MP3 herunterladen."},
+ ita:{tab:"Italiano", engine:"piper", dir:"it", espeak:"it", mb:"~28MB", voices:[["AI Voice · Man · Italian",0]],
+   sample:"Ciao! Questo è un esempio di voce.",
+   example:"Ciao amici! Benvenuti su ClipKaro. Qui puoi trasformare il tuo testo in voce gratis e scaricare l'MP3."},
+ ara:{tab:"العربية", engine:"mms", repo:"Xenova/mms-tts-ara", mb:"~40MB", voices:[["AI Voice · Woman/Man · Arabic",0]],
+   sample:"مرحبا! هذه عينة صوتية.",
+   example:"مرحبا أصدقاء! مرحبا بكم في كليب كارو. هنا يمكنك تحويل النص إلى صوت مجانا وتنزيل ملف MP3."},
+ jpn:{tab:"日本語", engine:"piper", dir:"ja", espeak:"ja", mb:"~77MB", voices:[["AI Voice · Speaker 1 · Japanese",0],["AI Voice · Speaker 2 · Japanese",1]],
+   sample:"こんにちは！これは音声サンプルです。",
+   example:"こんにちは、皆さん！クリップカロへようこそ。ここではテキストを無料で音声に変換してMP3をダウンロードできます。"},
+ zho:{tab:"中文", engine:"piper", dir:"zh", espeak:"cmn", mb:"~63MB", voices:[["AI Voice · Woman · Chinese",0]],
+   sample:"你好！这是语音样本。",
+   example:"朋友们好！欢迎来到ClipKaro。在这里你可以免费把文字转换成语音并下载MP3。"},
+ kan:{tab:"ಕನ್ನಡ", engine:"mms-local", model:"mms-tts-kan-v2", mb:"~35MB", voices:[["AI Voice · Woman/Man · Kannada",0]],
+   sample:"ನಮಸ್ಕಾರ! ಇದು ಧ್ವನಿ ಮಾದರಿ.",
+   example:"ನಮಸ್ಕಾರ ಸ್ನೇಹಿತರೆ! ಕ್ಲಿಪ್‌ಕಾರೋಗೆ ಸುಸ್ವಾಗತ. ಇಲ್ಲಿ ನಿಮ್ಮ ಪಠ್ಯವನ್ನು ಉಚಿತವಾಗಿ ಧ್ವನಿಗೆ ಬದಲಾಯಿಸಿ MP3 ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದು."},
+ mal:{tab:"മലയാളം", engine:"mms-local", model:"mms-tts-mal-v2", mb:"~35MB", voices:[["AI Voice · Woman/Man · Malayalam",0]],
+   sample:"നമസ്കാരം! ഇതൊരു ശബ്ദ സാമ്പിളാണ്.",
+   example:"നമസ്കാരം സുഹൃത്തുക്കളെ! ക്ലിപ്കാരോയിലേക്ക് സ്വാഗതം. ഇവിടെ നിങ്ങളുടെ എഴുത്ത് സൗജന്യമായി ശബ്ദമാക്കി MP3 ഡൗൺലോഡ് ചെയ്യാം."},
+ guj:{tab:"ગુજરાતી", engine:"mms-local", model:"mms-tts-guj-v2", mb:"~35MB", voices:[["AI Voice · Woman/Man · Gujarati",0]],
+   sample:"નમસ્તે! આ અવાજનો નમૂનો છે.",
+   example:"નમસ્તે મિત્રો! ક્લિપકારોમાં આપનું સ્વાગત છે. અહીં તમે તમારું લખાણ મફતમાં અવાજમાં બદલીને MP3 ડાઉનલોડ કરી શકો છો."},
+ pan:{tab:"ਪੰਜਾਬੀ", engine:"mms-local", model:"mms-tts-pan-v2", mb:"~35MB", voices:[["AI Voice · Woman/Man · Punjabi",0]],
+   sample:"ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਇਹ ਆਵਾਜ਼ ਦਾ ਨਮੂਨਾ ਹੈ।",
+   example:"ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਦੋਸਤੋ! ਕਲਿੱਪਕਾਰੋ ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ। ਇੱਥੇ ਤੁਸੀਂ ਆਪਣੀ ਲਿਖਤ ਮੁਫ਼ਤ ਵਿੱਚ ਆਵਾਜ਼ ਬਣਾ ਕੇ MP3 ਡਾਊਨਲੋਡ ਕਰ ਸਕਦੇ ਹੋ।"},
+ ory:{tab:"ଓଡ଼ିଆ", engine:"mms-local", model:"mms-tts-ory-v2", mb:"~35MB", voices:[["AI Voice · Woman/Man · Odia",0]],
+   sample:"ନମସ୍କାର! ଏହା ଏକ ସ୍ୱର ନମୁନା।",
+   example:"ନମସ୍କାର ବନ୍ଧୁଗଣ! କ୍ଲିପକାରୋକୁ ସ୍ୱାଗତ। ଏଠାରେ ଆପଣ ନିଜର ଲେଖାକୁ ମାଗଣାରେ ସ୍ୱରରେ ପରିଣତ କରି MP3 ଡାଉନଲୋଡ୍ କରିପାରିବେ।"},
+ asm:{tab:"অসমীয়া", engine:"mms-local", model:"mms-tts-asm-v2", mb:"~35MB", voices:[["AI Voice · Woman/Man · Assamese",0]],
+   sample:"নমস্কাৰ! এইটো এটা শব্দৰ নমুনা।",
+   example:"নমস্কাৰ বন্ধুসকল! ক্লিপকাৰোলৈ স্বাগতম। ইয়াত আপুনি আপোনাৰ লিখনি বিনামূলীয়াকৈ মাতলৈ সলনি কৰি MP3 ডাউনলোড কৰিব পাৰে।"},
+ mai:{tab:"मैथिली", engine:"mms-local", model:"mms-tts-mai-v2", mb:"~35MB", voices:[["AI Voice · Woman/Man · Maithili",0]],
+   sample:"प्रणाम! ई आवाजक नमूना अछि।",
+   example:"प्रणाम मितरगण! क्लिपकारोमे अहांक स्वागत अछि। एतय अहां अपन लेख मुफ्तमे आवाज बनाउत MP3 डाउनलोड कऽ सकैत छी।"}
+};
+let TTS_TAB_ORDER = ["eng","hin","tam","tel","ben","mar","kan","mal","guj","pan","ory","asm","mai","spa","por","fra","deu","ita","ara","jpn","zho"];
+/* Piper model files (sherpa/<voice>) are not hosted, so only show voices that work */
+Object.keys(TTS_LANGS).forEach(k=>{const L=TTS_LANGS[k]; if(L.voices) L.voices=L.voices.filter(v=>v[2]!=="piper");});
+TTS_TAB_ORDER = TTS_TAB_ORDER.filter(k=>k==="eng"||(TTS_LANGS[k].voices&&TTS_LANGS[k].voices.length&&TTS_LANGS[k].engine!=="piper"));
+let kokoro=null, kokoroLoading=null;
+function getKokoro(setProg){
+  if(kokoro) return Promise.resolve(kokoro);
+  if(kokoroLoading) return kokoroLoading;
+  kokoroLoading = (async()=>{
+    const {KokoroTTS} = await import("https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/+esm");
+    const tts = await KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", {
+      dtype:"q8",
+      progress_callback:(p)=>{ if(p && p.status==="progress" && p.total) setProg(Math.min(0.5, (p.loaded/p.total)*0.5)); }
+    });
+    kokoro = tts; return tts;
+  })().catch(e=>{ kokoroLoading=null; throw new Error("AI awaaz load nahi hui. DBG:"+(e&&(e.message||e))); });
+  return kokoroLoading;
+}
+let tjsMod=null; function getTF(){ if(!tjsMod) tjsMod=import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1/+esm"); return tjsMod; }
+const mmsPipes={};
+function getMMS(lang, setProg){
+  if(mmsPipes[lang]) return Promise.resolve(mmsPipes[lang]);
+  const L=TTS_LANGS[lang];
+  mmsPipes[lang] = (async()=>{
+    const {pipeline, env} = await getTF();
+    const opts = Object.assign({}, L.opts||{});
+    opts.progress_callback = (p)=>{ if(p && p.status==="progress" && p.total) setProg(Math.min(0.5, (p.loaded/p.total)*0.5)); };
+    if(L.engine==="mms-local"){
+      const {AutoTokenizer, AutoModelForTextToWaveform} = await getTF();
+      env.allowRemoteModels=false; env.allowLocalModels=true; env.localModelPath="https://clipkaro-mms.surge.sh/models/";
+      let tokenizer, model;
+      try{
+        [tokenizer, model] = await Promise.all([
+          AutoTokenizer.from_pretrained(L.model, opts),
+          AutoModelForTextToWaveform.from_pretrained(L.model, opts)]);
+      } finally{ env.allowRemoteModels=true; env.allowLocalModels=false; env.localModelPath="https://clipkaro-mms.surge.sh/models/"; }
+      return async (text)=>{
+        const inputs = tokenizer(text, {padding:true, truncation:true});
+        const { waveform } = await model(inputs);
+        return { audio: waveform.data, sampling_rate: model.config.sampling_rate };
+      };
+    }
+    return await pipeline("text-to-speech", L.repo, opts);
+  })().catch(e=>{ delete mmsPipes[lang]; throw new Error("AI awaaz load nahi hui. DBG:"+(e&&(e.message||e))); });
+  return mmsPipes[lang];
+}
+let piperReadyPromise=null;
+function getPiperPhonemizer(){
+  if(piperReadyPromise) return piperReadyPromise;
+  piperReadyPromise = new Promise((res,rej)=>{
+    window.Module = {
+      locateFile:(p, sd)=> (sd||"sherpa/piper-phonemize/")+p,
+      onRuntimeInitialized(){ try{ const r=piperPhonemizeInitialize(); if(r>=0) res(); else rej(new Error("phonemizer init failed")); }catch(e){ rej(e); } }
+    };
+    const s1=document.createElement("script"); s1.src="sherpa/piper-phonemize/piper-phonemize.js";
+    const s2=document.createElement("script"); s2.src="sherpa/piper-phonemize/piper-phonemize-wasm-main.js";
+    s2.onerror=()=>rej(new Error("phonemizer download failed"));
+    document.head.append(s1); document.head.append(s2);
+  });
+  piperReadyPromise.catch(()=>{});
+  return piperReadyPromise;
+}
+const piperWorkers={};
+function getPiperWorker(dir, setStatus){
+  if(piperWorkers[dir]) return piperWorkers[dir];
+  piperWorkers[dir] = new Promise((res,rej)=>{
+    const w = new Worker("sherpa/"+dir+"/sherpa-onnx-tts.worker.js");
+    w.onmessage = (e)=>{
+      if(e.data.type==="sherpa-onnx-tts-ready") res(w);
+      else if(e.data.type==="error") rej(new Error(e.data.message));
+      else if(e.data.type==="sherpa-onnx-tts-progress" && e.data.status && setStatus){
+        const m=(e.data.status.match(/Downloading data... \((\d+)\/(\d+)\)/)||[]);
+        if(m[1]) setStatus(`AI model download ho raha hai... ${(m[1]/1048576).toFixed(0)}MB / ${(m[2]/1048576).toFixed(0)}MB`);
+      }
+    };
+    w.onerror = ()=>rej(new Error("AI engine load nahi hua. Dobara try karo."));
+  });
+  piperWorkers[dir].catch(()=>{ delete piperWorkers[dir]; });
+  return piperWorkers[dir];
+}
+function piperGenerate(dir, phonemeCodepoints, sid, speed){
+  return getPiperWorker(dir).then(w=>new Promise((res,rej)=>{
+    const h=(e)=>{
+      if(e.data.type==="sherpa-onnx-tts-result"){ w.removeEventListener("message",h); res(e.data); }
+      else if(e.data.type==="error"){ w.removeEventListener("message",h); rej(new Error(e.data.message)); }
+    };
+    w.addEventListener("message",h);
+    w.postMessage({text:"", genConfig:{phonemeCodepoints, sid, speed}, type:"generateWithConfig"});
+  }));
+}
+function pcmToWav(samples, sr){
+  const buf=new ArrayBuffer(44+samples.length*2), v=new DataView(buf);
+  const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+  w(0,"RIFF"); v.setUint32(4,36+samples.length*2,true); w(8,"WAVE"); w(12,"fmt ");
+  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24,sr,true); v.setUint32(28,sr*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true);
+  w(36,"data"); v.setUint32(40,samples.length*2,true);
+  for(let i=0;i<samples.length;i++){ const s=Math.max(-1,Math.min(1,samples[i])); v.setInt16(44+i*2, s<0?s*0x8000:s*0x7FFF, true); }
+  return new Blob([buf],{type:"audio/wav"});
+}
+function chunkText(t){
+  const raw = t.match(/[^.!?\n।]+[.!?\n।]*/g) || [t];
+  const out=[];
+  for(const r of raw){
+    let s=r.trim(); if(!s) continue;
+    while(s.length>240){
+      let cut=s.lastIndexOf(" ",240); if(cut<60) cut=240;
+      out.push(s.slice(0,cut)); s=s.slice(cut).trim();
+    }
+    if(s) out.push(s);
+  }
+  return out;
+}
+PAGES["text-to-speech"] = () => {
+  let curLang="eng", selVoice=0, previewAudio=null;
+  scaffold("Text to Speech","Text likho, 14 bhashaon mein AI awaaz suno aur MP3/WAV download karo. Sab kuch phone par chalta hai, kuch upload nahi.",
+    `<style>
+    .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+    .tab{padding:7px 12px;border-radius:20px;border:1px solid var(--border);background:var(--bg3);color:var(--txt);font-size:13px;font-weight:700;cursor:pointer}
+    .tab.on{background:var(--acc);color:#08131f;border-color:var(--acc)}
+    .vrow{display:flex;align-items:center;gap:10px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font-size:14px}
+    .vrow.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+    .pv{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--acc);background:transparent;color:var(--acc);font-size:13px;cursor:pointer}
+    .probox{background:var(--bg3);border:1px dashed var(--border);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:13px;color:var(--mut)}
+    .probox b{color:var(--txt)}
+    .cnt{text-align:right;font-size:12px;color:var(--mut);margin-top:4px}
+    </style>
+    <label class="f">Text likho</label>
+    <textarea id="txt" rows="5" maxlength="10000" placeholder="Namaste! Yahan likho..."></textarea>
+    <div class="cnt"><span id="ccount">0</span> / 10,000 characters &nbsp;·&nbsp; <a href="#" id="exlink" style="color:var(--acc)">Try an example</a></div>
+    <label class="f" style="margin-top:12px">Bhasha chuno</label>
+    <div class="tabs" id="tabs"></div>
+    <div id="langnote" class="hint" style="display:none;margin-bottom:10px"></div>
+    <label class="f">Awaaz chuno (▶ dabakar suno)</label>
+    <div id="vlist"></div>
+    <div id="spdwrap"><label class="f">Speed</label><select id="ksp"><option value="0.8">0.8x (slow)</option><option value="1" selected>1x (normal)</option><option value="1.2">1.2x</option><option value="1.5">1.5x (fast)</option></select></div>
+    <button class="btn" id="go">🎙️ Awaaz banao</button>
+    <p class="note">Pehli baar har bhasha ka AI model download hota hai (28MB se 114MB tak — WiFi par karo). Phir phone mein saved rehta hai. Lambi text ko chhote tukdon mein banate hain, isliye time lag sakta hai.</p>
+    <p class="hint">English: Kokoro model (Apache-2.0, commercial use allowed). Hindi, Tamil, Telugu, Bengali, Marathi aur baaki: MMS research model (CC-BY-NC — sirf personal, non-commercial use). Italian, Japanese, Chinese: Piper voices (open source; Japanese voice CC-BY-NC-SA, Chinese/Italian voice data ka license unclear — personal use ke liye hi maano).</p>
+    <div class="probox"><b>🔒 Better voices (Ashley, Olivia...)</b><br>cliputils mein ye Pro (paid) voices hain — server par banti hain. Free browser version mein possible nahi.</div>
+    <div class="probox"><b>🔒 Your own voice (voice cloning)</b><br>Apni awaaz copy karna paid-server feature hai. Free mein phone par safe tarike se possible nahi.</div>
+    <hr style="border-color:var(--border);margin:18px 0">
+    <p class="sub" style="margin-bottom:8px">Ya phone ki awaaz mein turant suno (download nahi hoga):</p>
+    <label class="f">Phone awaaz</label><select id="voice"></select>
+    <button class="btn sec" id="go2">🗣️ Abhi sunao</button>
+    <button class="btn sec" id="stop2">⏹️ Roko</button>`);
+  const txt=$("#txt");
+  txt.addEventListener("input",()=>{ $("#ccount").textContent = txt.value.length.toLocaleString("en-IN"); });
+  $("#exlink").onclick=(e)=>{ e.preventDefault();
+    txt.value = TTS_LANGS[curLang].example;
+    txt.dispatchEvent(new Event("input")); txt.focus(); };
+  function drawTabs(){
+    $("#tabs").innerHTML = TTS_TAB_ORDER.map(k=>`<button class="tab${k===curLang?" on":""}" data-t="${k}">${TTS_LANGS[k].tab}</button>`).join("");
+    $("#tabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+      curLang=b.dataset.t; selVoice=0; drawTabs(); drawVoices();
+      if(curLang==="eng"){ $("#langnote").style.display="none"; }
+      else{ $("#langnote").style.display="block"; $("#langnote").textContent = TTS_LANGS[curLang].tab+" ke liye pehli baar "+TTS_LANGS[curLang].mb+" model download hoga."; }
+    });
+  }
+  function voiceList(){
+    if(curLang==="eng") return KOKORO_VOICES.map((v,i)=>[v[1]+" · "+v[2]+" · "+v[3]+(v[4]?" ⭐":""), i]);
+    return TTS_LANGS[curLang].voices;
+  }
+  function drawVoices(){
+    const list = voiceList();
+    $("#vlist").innerHTML = list.map((v,i)=>`<div class="vrow${i===selVoice?" sel":""}" data-i="${i}"><button class="pv" data-p="${i}">▶</button><span>${v[0]}</span></div>`).join("");
+    const eng = TTS_LANGS[curLang].engine;
+    $("#spdwrap").style.display = (eng==="kokoro"||eng==="piper") ? "" : "none";
+    $("#vlist").querySelectorAll(".vrow").forEach(r=>r.onclick=(e)=>{
+      if(e.target.classList.contains("pv")) return;
+      selVoice=parseInt(r.dataset.i); drawVoices();
+    });
+    $("#vlist").querySelectorAll(".pv").forEach(b=>b.onclick=async (e)=>{
+      e.stopPropagation();
+      const i=parseInt(b.dataset.p); b.disabled=true; const old=b.textContent; b.textContent="⏳";
+      try{
+        $("#err").style.display="none"; $("#prog").style.display="block"; setProg(0.02);
+        setStatus("Preview ban raha hai (pehli baar model download hoga)...");
+        const wav = await synthLang(TTS_LANGS[curLang].sample, i, setProg);
+        if(previewAudio) previewAudio.pause();
+        previewAudio=new Audio(URL.createObjectURL(wav)); previewAudio.play();
+        setStatus("Preview chal raha hai 🔊"); previewAudio.onended=()=>setStatus(""); $("#prog").style.display="none";
+      }catch(err){ showErr(err.message||"Preview nahi ban paya. Dobara try karo."); $("#prog").style.display="none"; }
+      finally{ b.disabled=false; b.textContent=old; }
+    });
+  }
+  async function synthLang(text, voiceIdx, setProg){
+    const L=TTS_LANGS[curLang];
+    const VE=((L.voices||[])[voiceIdx]||(L.voices||[])[0]||[])[2]||L.engine;
+    const VD=((L.voices||[])[voiceIdx]||(L.voices||[])[0]||[])[3]||L.dir;
+    if(VE==="kokoro"){
+      const tts=await getKokoro(setProg);
+      const a=await tts.generate(text, {voice:KOKORO_VOICES[voiceIdx][0]});
+      return pcmToWav(a.audio, a.sampling_rate||24000);
+    }
+    if(VE==="piper"){
+      await getPiperPhonemizer();
+      await getPiperWorker(VD, setStatus);
+      const sentences=piperPhonemize(text, L.espeak);
+      if(!sentences || !sentences.length) throw new Error("Phonemization fail ho gayi. Dobara try karo.");
+      const codepoints=sentences.filter(s=>s.length>0);
+      const r=await piperGenerate(VD, codepoints, L.voices[voiceIdx][1], parseFloat($("#ksp").value));
+      setProg(0.9);
+      return pcmToWav(r.samples, r.sampleRate);
+    }
+    const pipe=await getMMS(curLang,setProg);
+    const a=await pipe(text);
+    return pcmToWav(a.audio, a.sampling_rate||16000);
+  }
+  drawTabs(); drawVoices();
+  const sel=$("#voice");
+  function fill(){
+    const vs=speechSynthesis.getVoices(); if(!vs.length) return;
+    const pref=["hi","te","ta","en-IN","en"];
+    vs.sort((a,b)=>{const ra=pref.findIndex(p=>a.lang.startsWith(p)), rb=pref.findIndex(p=>b.lang.startsWith(p));
+      return (ra<0?99:ra)-(rb<0?99:rb) || a.lang.localeCompare(b.lang);});
+    sel.innerHTML=vs.map((v,i)=>`<option value="${i}">${v.name} (${v.lang})</option>`).join("");
+  }
+  fill(); speechSynthesis.onvoiceschanged=fill;
+  $("#go2").onclick=()=>{ const t=txt.value.trim(); if(!t) return showErr("Pehle text likho.");
+    const vs=speechSynthesis.getVoices(); const u=new SpeechSynthesisUtterance(t);
+    const v=vs[sel.value]; if(v) u.voice=v;
+    speechSynthesis.cancel(); speechSynthesis.speak(u); setStatus("Bol raha hai... 🔊");
+    u.onend=()=>setStatus("Ho gaya ✅"); };
+  $("#stop2").onclick=()=>{ speechSynthesis.cancel(); setStatus("Roka gaya"); };
+  $("#go").onclick=async ()=>{
+    const t=txt.value.trim(); if(!t) return showErr("Pehle text likho.");
+    const btn=$("#go"); btn.disabled=true;
+    $("#err").style.display="none"; $("#result").style.display="none"; $("#prog").style.display="block"; setProg(0.02);
+    try{
+      const L=TTS_LANGS[curLang];
+      const chunks=[]; let sr=16000;
+      const VE=((L.voices||[])[selVoice]||(L.voices||[])[0]||[])[2]||L.engine;
+      const VD=((L.voices||[])[selVoice]||(L.voices||[])[0]||[])[3]||L.dir;
+      if(VE==="piper"){
+        setStatus(L.tab+" AI engine load ho raha hai (pehli baar "+L.mb+", WiFi par rakho)...");
+        await getPiperPhonemizer();
+        await getPiperWorker(VD, setStatus);
+        const parts=chunkText(t);
+        const codepoints=[];
+        for(const p of parts){
+          const s=piperPhonemize(p, L.espeak);
+          if(s) codepoints.push(...s.filter(x=>x.length>0));
+        }
+        if(!codepoints.length) throw new Error("Phonemization fail ho gayi. Dobara try karo.");
+        setStatus("Awaaz ban rahi hai...");
+        const r=await piperGenerate(VD, codepoints, L.voices[selVoice][1], parseFloat($("#ksp").value));
+        chunks.push(r.samples); sr=r.sampleRate;
+      } else {
+        const isK = L.engine==="kokoro";
+        setStatus(L.tab+" AI model load ho raha hai (pehli baar "+L.mb+", WiFi par rakho)...");
+        const engine = isK ? await getKokoro(setProg) : await getMMS(curLang, setProg);
+        const parts = chunkText(t);
+        const voice = isK ? KOKORO_VOICES[selVoice][0] : undefined;
+        const speed = isK ? parseFloat($("#ksp").value) : 1;
+        for(let i=0;i<parts.length;i++){
+          setStatus(`Awaaz ban rahi hai... (${i+1}/${parts.length})`);
+          const a = isK ? await engine.generate(parts[i], {voice, speed}) : await engine(parts[i]);
+          chunks.push(a.audio); sr=a.sampling_rate||(isK?24000:16000);
+          setProg(0.5+0.5*(i+1)/parts.length);
+        }
+      }
+      const total=chunks.reduce((n,c)=>n+c.length,0);
+      const pcm=new Float32Array(total); let off=0;
+      for(const c of chunks){ pcm.set(c,off); off+=c.length; }
+      const wav = pcmToWav(pcm, sr);
+      const secs = Math.round(total/sr);
+      const url=URL.createObjectURL(wav);
+      const r=$("#result"); r.style.display="block";
+      r.innerHTML = `<audio controls src="${url}"></audio>
+        <a href="${url}" download="clipkaro-voice.wav">⬇️ Download WAV (${secs}s, ${fmtSize(wav.size)})</a>
+        <button class="btn sec" id="mp3btn">🎵 MP3 mein badlo (chhota size)</button>
+        <div class="meta">WAV sab jagah chalta hai. MP3 chahiye to upar button dabao.</div>`;
+      setStatus("Ho gaya ✅"); setProg(1);
+      $("#mp3btn").onclick=async ()=>{
+        const mb=$("#mp3btn"); mb.disabled=true;
+        try{
+          const blob = await ffRun([["voice.wav", new File([wav],"voice.wav",{type:"audio/wav"})]], ["-i","voice.wav","-b:a","192k","voice.mp3"], "voice.mp3", "audio/mpeg", setStatus, setProg);
+          const mu=URL.createObjectURL(blob);
+          mb.outerHTML = `<a href="${mu}" download="clipkaro-voice.mp3" style="display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green2);color:#04241a;text-decoration:none;border-radius:12px;padding:14px;font-weight:800;font-size:15px;margin-top:10px">⬇️ Download MP3 (${fmtSize(blob.size)})</a>`;
+          setStatus("Ho gaya ✅"); setProg(1);
+        }catch(e){ showErr(e.message||"MP3 nahi ban paya."); mb.disabled=false; }
+      };
+    }catch(e){ showErr(e.message||"Kuch gadbad ho gayi. Dobara try karo."); }
+    finally{ btn.disabled=false; }
+  };
+};
+
+/* ---------- home & router ---------- */
+function renderHome(){
+  const cats=["Video","Audio","Photo","Voice"];
+  const q=($("#q").value||"").toLowerCase();
+  let html="";
+  for(const c of cats){
+    const items=TOOLS.filter(t=>t.cat===c && (!q || (t.t+" "+t.d).toLowerCase().includes(q)));
+    if(!items.length) continue;
+    html+=`<div class="sect">${c} Tools</div><div class="grid">`+
+      items.map(t=>`<a class="card" href="#/${t.id}"><span class="ic">${t.ic}</span><span><span class="t">${t.t}</span><br><span class="d">${t.d}</span></span></a>`).join("")+`</div>`;
+  }
+  if(q && !html) html=`<p class="hint" style="margin-top:20px">"${q}" ke liye koi tool nahi mila.</p>`;
+  $("#cards").innerHTML=html;
+}
+$("#q").addEventListener("input",renderHome);
+$("#nocards").innerHTML = NOTPOSSIBLE.map(n=>`<div class="nope"><div class="t">🚫 ${n.t}</div><div class="d">${n.d}</div></div>`).join("");
+
+function route(){
+  const m=location.hash.match(/^#\/([a-z0-9-]+)/);
+  speechSynthesis && speechSynthesis.cancel();
+  if(m && PAGES[m[1]]){ PAGES[m[1]](); }
+  else{ $("#page").classList.add("hidden"); $("#home").classList.remove("hidden"); renderHome(); }
+}
+window.addEventListener("hashchange",route);
+renderHome(); route();
+</script>
+<script>
+(function(){
+var P={
+up:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+down:'<path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/>',
+bars:'<path d="M5 20V10M12 20V4M19 20v-7"/>',
+pie:'<path d="M12 3v9h9"/><path d="M12 3a9 9 0 109 9"/>',
+bank:'<path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>',
+calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
+doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+image:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/>',
+music:'<path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/>',
+video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
+text:'<path d="M5 6h14M12 6v13M9 19h6"/>',
+link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',
+cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ruler:'<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/>',
+cut:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l12 10M8 16L20 6"/>',
+folder:'<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>',
+code:'<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>',
+heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',
+star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+camera:'<path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
+dl:'<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>',
+ul:'<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+drop:'<path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/>',
+thermo:'<path d="M10 14V5a2 2 0 014 0v9a4 4 0 11-4 0z"/>',
+gift:'<rect x="3" y="9" width="18" height="4" rx="1"/><rect x="5" y="13" width="14" height="8" rx="1"/><path d="M12 9v12M12 9c-3 0-4-4-1-4 2 0 1 4 1 4zM12 9c3 0 4-4 1-4-2 0-1 4-1 4z"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',
+map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+pct:'<path d="M19 5L5 19"/><circle cx="7" cy="7.5" r="2"/><circle cx="17" cy="16.5" r="2"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+minus:'<path d="M5 12h14"/>',
+swap:'<path d="M4 8h14l-4-4M20 16H6l4 4"/>',
+refresh:'<path d="M20 11a8 8 0 00-14-4L4 9M4 4v5h5M4 13a8 8 0 0014 4l2-2M20 20v-5h-5"/>',
+money:'<circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 12h6M9 8c4 0 4 5 0 5l5 4"/>',
+check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+x:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+play:'<path d="M7 4l13 8-13 8z"/>',
+dice:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/>',
+box:'<path d="M12 3l9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"/>',
+book:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/>',
+bld:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>',
+face:'<circle cx="12" cy="12" r="9"/><path d="M8 14a5 5 0 008 0M9 9.5h.01M15 9.5h.01"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+moon:'<path d="M20 14A8 8 0 1110 4a7 7 0 0010 10z"/>',
+leaf:'<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8"/>',
+flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-3 2-4 2-7 1 1 2 2 3-3z"/>',
+cart:'<path d="M3 4h3l2 12h11l2-8H7"/><path d="M10 20h.01M17 20h.01"/>',
+fork:'<path d="M7 3v8a2 2 0 004 0V3M9 3v18M17 3c-2 2-2 7 0 9v9"/>',
+car:'<path d="M4 16v-4l2-5h12l2 5v4zM4 16v3M20 16v3M7 13h.01M17 13h.01"/>',
+plane:'<path d="M3 13l8-2-3-8 2-1 6 8 5-1 1 2-5 2-1 5-2 1-2-6-5 1z"/>',
+trophy:'<path d="M8 4h8v6a4 4 0 01-8 0zM8 6H4v1a4 4 0 004 4M16 6h4v1a4 4 0 01-4 4M12 14v4M8 20h8"/>',
+cloud:'<path d="M7 18a4 4 0 010-8 5 5 0 019.5-1A4.5 4.5 0 0116.5 18z"/>',
+wifi:'<path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 19.5h.01"/>',
+scan:'<path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M4 12h16"/>',
+ball:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>',
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+dot:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>',
+arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+hand:'<path d="M8 12V6a1.5 1.5 0 013 0v5M11 11V4.5a1.5 1.5 0 013 0V11M14 11V6a1.5 1.5 0 013 0v7a6 6 0 01-6 6h-1a5 5 0 01-4-2l-3-4a1.5 1.5 0 012.5-1.5L8 14"/>'
+};
+var G={
+up:'📈💹🚀⬆↗⤴🔝',down:'📉⬇↘⤵',bars:'📊🎚🎛📶🔊🎙📻📡🥁🎤🎶🎼🎧',pie:'🥧🍕🍰🎂',
+bank:'🏦🏛🏧🏤🏢🏙🏗🏘🏠🏡🏪',calc:'🧮🔢🔟🟰➗🆗🔣🔡🔠🔤🈁',
+doc:'📄📑📃📜📰🗞📝📋📇🧾🗒🗂📂📁🗃🗄📘📗📕📙📓📒📔📚🖹',image:'🖼🌅🌄🌇🌆🌃🌉🏞🌁📸📷🤳',
+music:'🎵🎸🎹🎺🎻🎷🪘',video:'🎬🎞📹🎥📺📽🎦',text:'🅰🆎🔤✍🖋🖊✒🅱',link:'🔗🖇⛓📎',
+lock:'🔒🔏🔐🔓',key:'🔑🗝',cal:'📅📆🗓',clock:'⏰⏱⏲🕐🕓🕰⏳⌛🕒🕑🕔🕕🕖🕗🕘🕙🕚🕛⌚',
+ruler:'📐📏🪜',globe:'🌐🌍🌎🌏🇮🇳🏳🚩🏴🏁',tag:'🏷🔖🆔🪪📛',cut:'✂🗜🔪🪚',
+folder:'📤📥📦🗳',code:'⌨🖥💻👾🕸🧑‍💻🧑💾💽💿📀🖨🖱🖵🆘{}🧬',
+heart:'❤🧡💛💚💙💜🖤🤍🤎💔💕💞💓💗💖💘💝💟❣🩶🫁🩹💊💉🩸',
+search:'🔍🔎🕵🔬🔭',home:'🏠',star:'⭐🌟✨💫🎖🏅🥇🥈🥉',mail:'📧✉📨📩💌📮',
+phone:'📱📲📞☎📟📠📵',camera:'📷',mic:'🎤',dl:'⬇📥',ul:'📤',gear:'⚙🛠🔧🔩🔌🪛🧰🔋🧲',trash:'🗑🧹🧼🧽🚫🧴🧺',
+pen:'✏📌🖌🖍🎨',grid:'🟦🟪🟫⬜⬛🔳🔲🔘🧱🪟🟥🟧🟨🟩🀄▪▫',bolt:'⚡',drop:'💧🌊🫧💦☔🚰',thermo:'🌡',gift:'🎁🎉🎊🎈🎀',
+user:'👤🧑👥👧👴🧓🙋🙅🤝👨👩',map:'🗺📍🧭',shield:'🛡🥷🕶🙈',pct:'％%🏷',plus:'➕➕',minus:'➖',
+swap:'🔁🔀🔂↩↪🔃↔↕➡⬅',refresh:'🔄♻↻',money:'💰💵💸💳💲💱🪙💎💯🧾',check:'✅✔☑',x:'❌❎✖❗⭕⚪⚫',info:'ℹ❓❔?🤔',alert:'⚠❗🚨',
+play:'▶⏯⏩⏭',dice:'🎲🎰🃏🎱🧩♠♣♥♦🎮🕹',box:'🧊📦🧱',book:'📖🎓📚',bld:'🏢',
+face:'🙃😀😃😄😁😆😅😂🤣😊😇🙂😉😌😍🥰😘😋😜🤪🤨😐😑😶🙄😏🤤😪😷🤒🤕🤢🥴😵🤯🥳😎🤓😕😟🙁😮😯😲😳🥺😦😨😰😥😢😭😱😖😣😞😓😩😫🥱😤😡😠🤬💀🤡🫠😴',
+sun:'☀🌤⛅🌅🌈🌗🌓🌑🌕',moon:'🌙🌛',leaf:'🌿🌴🌳🍀☘🌱🌲',flame:'🔥',cart:'🛒🛍',fork:'🍳🍽🥗🍅🍏🍎🍔🍟🌭🥪🌮☕🍵🧂🥧🍽',
+car:'🚗🚕🚙🚌🚎🚓🚑🚚🛵🏍🚲⛽',plane:'✈🛫🛬🚁🛸',trophy:'🏆🥇',cloud:'☁🌫☂⛈❄',wifi:'📶',scan:'🪞',ball:'⚽🏀🏈⚾🎾🏐🎡🎯',
+eye:'👁👀',hand:'✌🤞👍👎👏🙏✋🤚👋💪🤌🖖👌🤟🤘👈👉👆👇☝✊👊🙌🤲',arrow:'➡',dot:'🟢🔴🔵🟡⚪'
+};
+var M={};Object.keys(G).forEach(function(k){Array.from(G[k]).forEach(function(ch){if(!M[ch])M[ch]=k})});
+var RX=/(?:\p{Extended_Pictographic}[\uFE0F\u200D\u20E3]*(?:\u200D\p{Extended_Pictographic}[\uFE0F]*)*|\p{Regional_Indicator}{2}|[\u2B1B\u2B1C\u2B50\u23F0-\u23F3\u231A\u231B]|[#*0-9]\uFE0F?\u20E3)/gu;
+var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,OPTION:1,SELECT:1,TITLE:1,CODE:1,PRE:1};
+function svg(k){return '<svg class="aic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[k]||P.dot)+'</svg>'}
+function glyph(em){var b=em.replace(/[\uFE0F\u200D\u20E3]/g,'');var f=Array.from(b)[0];return M[f]||M[b]||'dot'}
+function ok(n){var e=n.parentNode;while(e&&e.nodeType===1){if(SKIP[e.tagName]||e.id==='pagebox'||e.classList&&e.classList.contains('noicon')||e.isContentEditable)return false;e=e.parentNode}return true}
+function conv(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),a=[],n;while(n=w.nextNode()){if(n.nodeValue&&/[^\x00-\u2000]/.test(n.nodeValue))a.push(n)}
+a.forEach(function(n){var t=n.nodeValue;RX.lastIndex=0;if(!RX.test(t)||!ok(n))return;RX.lastIndex=0;var s=t.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]});
+var h=s.replace(RX,function(m){if(/^[\u00A9\u00AE\u2122]/.test(m))return m;if(/^[#*0-9]/.test(m))return m;return svg(glyph(m))});if(h===s)return;var sp=document.createElement('span');sp.className='aicw';sp.innerHTML=h;n.parentNode.replaceChild(sp,n)})}
+var st=document.createElement('style');st.textContent='.aic{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}.aicw{display:contents}.aicw .aic+*{}';document.head.appendChild(st);
+var q=false;function run(){q=false;try{conv(document.body)}catch(e){}}
+function sched(){if(!q){q=true;(window.requestAnimationFrame||setTimeout)(run)}}
+new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData'||m.addedNodes.length){sched();break}}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+if(document.readyState!=='loading')sched();else document.addEventListener('DOMContentLoaded',sched);
+})();
+
+</script>
+</body>
+</html>
